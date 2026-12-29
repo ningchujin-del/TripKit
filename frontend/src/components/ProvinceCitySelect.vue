@@ -1,0 +1,16 @@
+<script setup lang="ts">
+import { computed,onMounted,ref,getCurrentInstance } from 'vue'
+import { regionTree,loadRegions } from '@/stores/regions'
+const props=withDefaults(defineProps<{province:string;city:string;required?:boolean;all?:boolean;disabled?:boolean;onlyCity?:string;identityOnly?:boolean;label?:string;errors?:Record<string,string>}>(),{label:'地区'})
+const fieldId=`region-${getCurrentInstance()?.uid}`
+const emit=defineEmits<{'update:province':[string];'update:city':[string]}>()
+const error=ref('')
+const provinces=computed(()=>props.onlyCity?regionTree.value.filter(p=>p.cities.some(c=>c.city===props.onlyCity)):regionTree.value)
+const effectiveProvince=computed(()=>props.province||regionTree.value.find(p=>p.cities.some(c=>c.city===props.city))?.province||'')
+const cities=computed(()=>(provinces.value.find(p=>p.province===effectiveProvince.value)?.cities||[]).filter(c=>!props.onlyCity||c.city===props.onlyCity))
+function changeProvince(e:Event){emit('update:province',(e.target as HTMLSelectElement).value);emit('update:city','')}
+async function load(){try{await loadRegions();error.value=''}catch{error.value='城市目录加载失败';}}
+onMounted(load)
+</script>
+<template><div class="province-city-select"><label><span><span v-if="required" class="required-mark" aria-hidden="true">*</span> {{label}} · 省级行政区</span><select :aria-label="`${label} · 省级行政区`" :value="effectiveProvince" :required="required" :disabled="disabled" :aria-invalid="!!errors?.province" :aria-describedby="errors?.province?`${fieldId}-province-error`:undefined" @change="changeProvince"><option value="" :disabled="required">{{all?'全部省级行政区':'请选择省级行政区'}}</option><option v-for="p in provinces" :key="p.province" :value="p.province">{{p.province}}</option></select><small v-if="errors?.province" :id="`${fieldId}-province-error`" class="field-error">{{errors.province}}</small></label><label><span><span v-if="required" class="required-mark" aria-hidden="true">*</span> {{label}} · 城市</span><select :aria-label="`${label} · 城市`" :value="city" :required="required" :disabled="disabled||!effectiveProvince" :aria-invalid="!!errors?.city" :aria-describedby="errors?.city?`${fieldId}-city-error`:undefined" @change="emit('update:city',($event.target as HTMLSelectElement).value)"><option value="" :disabled="required">{{all?'全部城市':'请选择城市'}}</option><option v-for="c in cities" :key="c.city" :value="c.city" :disabled="identityOnly&&!c.identity_ready">{{c.city}}{{c.plate_prefix?' · '+c.plate_prefix:identityOnly?' · 待配置城市编号':''}}</option></select><small v-if="errors?.city" :id="`${fieldId}-city-error`" class="field-error">{{errors.city}}</small></label><p v-if="error" role="alert">{{error}} <button type="button" @click="load">重试</button></p></div></template>
+<style scoped>.province-city-select{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}.province-city-select label{display:flex;flex-direction:column;gap:9px;font-size:13px;color:inherit;min-width:0}.province-city-select select{width:100%;min-width:0;padding:11px 12px;border:1px solid #e5e3ef;background:#fff;border-radius:8px;color:#72688a;font:inherit}.province-city-select p{grid-column:1/-1;color:#b15f74;font-size:12px}@media(max-width:550px){.province-city-select{grid-template-columns:1fr}}</style>

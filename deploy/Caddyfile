@@ -1,0 +1,17 @@
+{
+    default_sni {$TLS_DOMAIN}
+}
+
+{$TLS_DOMAIN} {
+    tls {
+        issuer acme {
+            dir https://acme-v02.api.letsencrypt.org/directory
+            profile shortlived
+        }
+    }
+    encode zstd gzip
+    header Strict-Transport-Security "max-age=31536000"
+    reverse_proxy web:8080 {
+        flush_interval -1
+    }
+}

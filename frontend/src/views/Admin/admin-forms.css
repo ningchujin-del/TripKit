@@ -1,0 +1,149 @@
+/* Shared by the admin workspace and its dialogs teleported to <body>. */
+body:has(.admin-shell){
+  --admin-field-border:1px solid #e3dfec;
+  --admin-field-fill:#fff;
+  --admin-field-text:#514960;
+  --admin-field-radius:10px;
+  --admin-field-border-focus:1px solid #a491cc;
+  --admin-field-focus-shadow:0 0 0 3px #a491cc1c;
+}
+
+:where(body:has(.admin-shell)) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not([type=color]):not([type=button]):not([type=submit]):not([type=reset]){
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:var(--admin-field-height,44px);
+  margin-top:0;
+  padding-block:var(--admin-field-padding-block,10px);
+  padding-inline-start:var(--admin-field-padding-start,13px);
+  padding-inline-end:var(--admin-field-padding-end,13px);
+  border:var(--admin-field-border);
+  border-radius:var(--admin-field-radius);
+  background-color:var(--admin-field-fill);
+  background-image:var(--admin-field-image,none);
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:16px;
+  color:var(--admin-field-text);
+  box-shadow:var(--admin-field-shadow,0 1px 2px #34274404);
+  font-family:inherit;
+  font-size:14px;
+  line-height:1.55;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s,background-color .18s;
+}
+:where(body:has(.admin-shell)) :is(input,textarea)::placeholder{color:#aaa1b5;opacity:1}
+:where(body:has(.admin-shell)) :is(input,select,textarea):focus{
+  --admin-field-border:var(--admin-field-border-focus);
+  --admin-field-shadow:var(--admin-field-focus-shadow);
+}
+:where(body:has(.admin-shell)) :is(input,select,textarea):disabled{
+  --admin-field-fill:#f5f3f8;
+  --admin-field-text:#a39aae;
+  cursor:not-allowed;
+}
+:where(body:has(.admin-shell)) :is(input,textarea)[readonly]{--admin-field-fill:#f8f6fb;--admin-field-text:#8d819d}
+:where(body:has(.admin-shell)) :is(input,select,textarea)[aria-invalid=true]{
+  --admin-field-border:1px solid #d5788a;
+  --admin-field-border-focus:1px solid #c9697d;
+  --admin-field-focus-shadow:0 0 0 3px #d5788a18;
+}
+:where(body:has(.admin-shell)) textarea{--admin-field-height:100px;display:block;resize:vertical}
+:where(body:has(.admin-shell)) select:not([multiple]){
+  --admin-field-padding-end:38px;
+  appearance:none;
+  --admin-field-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23978aaa' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  cursor:pointer;
+}
+:where(body:has(.admin-shell)) select option{background:#fff;color:#514960}
+:where(body:has(.admin-shell)) input:is([type=checkbox],[type=radio]){accent-color:#8e79b9;flex-shrink:0}
+:where(body:has(.admin-shell)) input:is([type=checkbox],[type=radio]):focus-visible{outline:3px solid #a491cc40;outline-offset:3px}
+
+/* Search controls keep a single border around their icon + input group. */
+:where(body:has(.admin-shell)) :is(.global-search,.table-search,.attraction-search){
+  --admin-field-border:0;
+  --admin-field-border-focus:0;
+  --admin-field-fill:transparent;
+  --admin-field-radius:0;
+  --admin-field-shadow:none;
+  --admin-field-focus-shadow:none;
+  --admin-field-padding-block:0;
+  --admin-field-padding-start:0;
+  --admin-field-padding-end:0;
+  --admin-field-height:26px;
+  border-radius:10px;
+  transition:border-color .18s,box-shadow .18s;
+}
+:where(body:has(.admin-shell)) :is(.global-search,.table-search,.attraction-search):focus-within{border-color:#a491cc;box-shadow:0 0 0 3px #a491cc1c}
+
+/* Give labels a consistent flow without changing checkbox or upload layouts. */
+:where(body:has(.admin-shell)) :is(.config-panel,.admin-modal,.city-dialog,.regional-dialog,.approval-dialog,.contribution-dialog,.attraction-dialog,.deletion-dialog,.account-dialog,.admin-assistant-dialog) label:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea)){
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+  min-width:0;
+  color:#71667f;
+  font-size:13px;
+  line-height:1.6;
+}
+:where(body:has(.admin-shell)) .admin-form-grid{gap:20px}
+
+.config-panel.admin-panel{max-width:1000px;overflow:hidden;border-color:#e9e4f0;box-shadow:0 4px 22px #46325804}
+.config-panel .panel-heading{padding:24px 28px;background:linear-gradient(110deg,#fcfaff,#fff 75%)}
+.config-panel .panel-heading h2{font-size:18px;color:#554763;font-weight:600}
+.config-panel form.admin-settings-form{padding:28px;display:grid;gap:24px}
+.settings-group{min-width:0;border:1px solid #eae5f1;border-radius:14px;padding:22px;background:#fff}
+.settings-group-heading{display:flex;align-items:center;gap:12px;margin-bottom:21px}
+.settings-group-heading>span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f3effa;color:#9a87b9;font-size:11px;letter-spacing:.5px;font-weight:600;flex-shrink:0}
+.settings-group-heading h3{margin:0;font-size:14px;font-weight:600;color:#645471}
+.settings-group-heading p{font-size:12px;color:#aaa0b5;line-height:1.6;margin-top:4px}
+.settings-fields.admin-form-grid{margin:0;gap:20px 24px}
+.settings-fields .settings-wide{grid-column:1/-1}
+.settings-fields label>small{font-size:11px;line-height:1.7;color:#a497b0}
+.config-panel .settings-group .setting-toggle{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:24px;border:1px solid #ece6f4;border-radius:11px;padding:16px 18px;max-width:none;margin:0;background:#fbf9fe}
+.config-panel .settings-group .setting-toggle>span{min-width:0}
+.config-panel .setting-toggle b{color:#746180;font-size:13px;font-weight:500}
+.config-panel .setting-toggle small{color:#a598af;font-size:12px;line-height:1.7;margin-top:5px}
+.config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]{
+  position:relative;
+  appearance:none;
+  width:44px;
+  height:26px;
+  min-width:44px;
+  margin:0;
+  border:1px solid #ded7e8;
+  border-radius:999px;
+  background:#e7e1ed;
+  cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+.config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]::before{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 4px #4f3b6220;transition:transform .2s}
+.config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]:checked{background:#9c84c4;border-color:#9c84c4}
+.config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]:checked::before{transform:translateX(18px)}
+.config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]:disabled{opacity:.5;cursor:not-allowed}
+.config-panel .settings-switches{margin-bottom:22px}
+.config-panel .settings-model-note{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:18px 0 0;font-size:12px;color:#9d90a8;line-height:1.7}
+.settings-model-note .model-dot{width:6px;height:6px;border-radius:50%;background:#bdac90}
+.settings-model-note .model-dot.ready{background:#89ad98}
+.config-panel .config-lock{border:1px solid #ebe7f0;background:#faf9fc;border-radius:11px;padding:15px 18px;gap:12px}
+.config-panel .config-lock b{font-size:12px;color:#90809d}
+.config-panel .config-footer{margin:0;padding:0;border:0;display:flex;justify-content:flex-end}
+.config-panel .config-footer button{min-height:42px;padding:11px 20px;border-radius:10px}
+
+@media(max-width:650px){
+  .config-panel .panel-heading{padding:20px}
+  .config-panel form.admin-settings-form{padding:16px;gap:16px}
+  .settings-group{padding:17px;border-radius:12px}
+  .settings-group-heading{margin-bottom:18px}
+  .settings-fields.admin-form-grid{grid-template-columns:1fr;gap:18px}
+  .config-panel .settings-group .setting-toggle{padding:14px;gap:14px}
+  .config-panel .config-lock{padding:14px;flex-wrap:wrap}
+  .config-panel .config-footer button{width:100%;justify-content:center}
+}
+@media(forced-colors:active){
+  :where(body:has(.admin-shell)) select:not([multiple]){appearance:auto;--admin-field-image:none}
+  .config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]{appearance:auto}
+  .config-panel .settings-group .setting-toggle input[type=checkbox][role=switch]::before{display:none}
+}

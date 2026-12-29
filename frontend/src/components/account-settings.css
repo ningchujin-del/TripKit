@@ -1,0 +1,29 @@
+.settings-fields{gap:19px}
+.account-fields .required-explanation{color:#8e7e9d;font-size:12px;line-height:1.7;margin:0}
+.settings-fields .account-avatar{gap:16px;padding-bottom:21px;border-bottom:1px solid #eeebf3;margin-bottom:1px}
+.settings-fields .account-avatar>img,.settings-fields .account-avatar>span{width:65px;height:65px;flex-shrink:0;border:3px solid #f3edf9;background:#eae2f5;color:#9479b7;font-size:24px}
+.settings-fields .avatar-upload{position:relative;align-self:start;border:1px solid #e7deef;background:#fff;border-radius:7px;padding:8px 12px;cursor:pointer;width:max-content;color:#887198;font-size:13px;overflow:hidden}
+.settings-fields .avatar-upload>span{display:flex;align-items:center;gap:7px}
+.settings-fields .avatar-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;max-width:none}
+.settings-fields .avatar-upload:has(input:focus-visible){outline:2px solid #bca2da;outline-offset:3px}
+.settings-fields .avatar-upload:has(input:disabled){opacity:.5;cursor:not-allowed}
+.settings-fields .account-avatar>div{gap:8px}
+.settings-fields label{font-size:14px;color:#776582;gap:9px}
+.settings-fields input:not([type=file]),.settings-fields textarea{border-color:#e9e3ef;border-radius:7px;background:#fdfcfe;padding:11px 13px;color:#685774;font:inherit;font-size:14px;width:100%;line-height:1.5;transition:border-color .2s}
+.settings-fields input[readonly]{background:#f6f3fa;border-style:dashed;color:#9681a8;font-size:13px}
+.settings-fields textarea{resize:vertical;min-height:76px;font-family:inherit}
+.settings-fields textarea::placeholder{color:#ab9ab7;font-size:13px}
+.settings-fields small{font-size:12px;color:#9b89a8;line-height:1.65}
+.settings-fields .account-avatar small{font-size:11px}
+.settings-fields .account-avatar button{font-size:12px}
+.settings-fields .account-grid{gap:20px}
+.settings-fields .account-id{gap:8px}
+.settings-fields>.account-id small{font-size:11px}
+.settings-fields>small{margin-top:-10px;font-size:11px}
+.settings-fields .signature-field{position:relative}
+.settings-fields .signature-count{align-self:flex-end;margin-top:-3px;font-size:11px}
+.settings-fields input:focus-visible,.settings-fields textarea:focus-visible{outline:2px solid #bca2da;outline-offset:2px}
+.settings-fields :deep(.province-city-select){gap:20px}
+.settings-fields :deep(.province-city-select label){font-size:14px;color:#776582}
+.settings-fields :deep(.province-city-select select){background:#fdfcfe;border-color:#e9e3ef;color:#806c8e;font-size:14px;border-radius:7px;padding:12px 13px}
+@media(max-width:550px){.settings-fields .account-avatar{gap:12px}.settings-fields .account-avatar small{font-size:10px}.settings-fields .account-grid{grid-template-columns:1fr;gap:19px}}

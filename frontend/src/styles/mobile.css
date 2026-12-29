@@ -1,0 +1,295 @@
+/* Hidden on desktop. Every layout override below is phone-only. */
+.mobile-planner-tabs { display: none; }
+
+@media (max-width: 700px), (max-width: 1000px) and (hover: none) and (pointer: coarse) {
+  :root { --app-header-height: 100px; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 110px; }
+  html:has(#app > .app-shell) { scrollbar-gutter: auto; }
+  body:has(#app > .app-shell):not(:has(.travel-screen)) { padding: 0; background: #f7f8f6; }
+  #app .app-shell { border: 0; border-radius: 0; box-shadow: none; min-height: 100dvh; }
+  #app .app-shell > .page { padding: 8px 0 max(12px, env(safe-area-inset-bottom)); }
+  #app .planner-shell > .page { padding: 0; }
+  #app :is(.home-insights,.destination-page,.community-page,.favorites-page,.personal-center) { padding: 16px; border-radius: 0; min-width: 0; }
+  /* 16px editable controls prevent iOS focus zoom without disabling pinch zoom. */
+  body #app input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  body #app select, body #app textarea,
+  body dialog input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  body dialog select, body dialog textarea { font-size: 16px; }
+  :is(input,textarea,select,button,a) { touch-action: manipulation; }
+  :is(.guide-article,.article-prose,.local-stories,.community-local,.activity-description,.chat-user-message,.chat-error,.info-notice,.favorite-details,.my-guide-info) { overflow-wrap: anywhere; }
+  :is(.home-analytics-grid,.home-chart-stack,.profile-layout,.destination-grid,.guide-grid,.favorites-grid) > * { min-width: 0; }
+
+  /* A compact header plus an explicit menu keeps every destination reachable. */
+  #app .site-navigation { height: 100px; grid-template-rows: 54px 46px; padding: 0 12px; border-radius: 0; gap: 0 8px; position: sticky; top: 0; z-index: 40; }
+  #app .site-navigation__brand { font-size: 20px; gap: 7px; }
+  #app .site-navigation__mark { width: 28px; height: 28px; }
+  #app .site-navigation__account { gap: 6px; }
+  #app .site-navigation__action { max-width: 76px; min-height: 40px; font-size: 11px; }
+  #app .site-navigation__avatar { width: 30px; height: 30px; }
+  #app .site-navigation__links { gap: 2px; margin-inline: -4px; padding-inline: 4px; overscroll-behavior-x: contain; scroll-padding-inline: 10px; }
+  #app .site-navigation__link { flex: 0 0 auto; width: auto; min-width: 58px; height: 44px; padding: 0 12px; font-size: 14px; }
+  #app .site-navigation__mobile-toggle { display: grid; place-items: center; width: 36px; height: 40px; padding: 0; border-radius: 7px; background: transparent; color: #647568; }
+  #app .site-navigation__mobile-toggle[aria-expanded=true] { background: #eef4e9; }
+  #app .site-navigation__mobile-menu { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: absolute; left: 10px; right: 10px; top: calc(100% + 6px); padding: 10px; gap: 5px; background: #fff; border: 1px solid #e3e9de; border-radius: 12px; box-shadow: 0 12px 32px #263e2624; max-height: calc(100dvh - 120px); overflow: auto; }
+  #app .site-navigation__mobile-menu a { display: flex; align-items: center; min-height: 46px; padding: 10px 14px; border-radius: 7px; font-size: 14px; color: #69775f; }
+  #app .site-navigation__mobile-menu a.is-current { background: #edf4e7; color: #64864e; }
+  #app .announcement-trigger { width: 34px; height: 40px; }
+  #app .announcement-panel { position: fixed; top: 62px; left: 12px; right: 12px; width: auto; max-width: none; }
+  #app .announcement-list article > button { padding: 14px 16px; }
+  #app .announcement-panel > header button { min-height: 38px; }
+
+  /* Dashboard and catalog cards stay readable instead of growing empty rows. */
+  #app .welcome-row { gap: 10px; align-items: flex-start; }
+  #app .welcome-row h1 { font-size: 22px; line-height: 1.5; margin-top: 7px; }
+  #app .welcome-row .overline { font-size: 9px; letter-spacing: 1px; }
+  #app .welcome-row .home-outline { padding: 10px; flex-shrink: 0; font-size: 12px; }
+  #app .journey-banner { padding: 22px 18px; min-height: 215px; margin-block: 18px; }
+  #app .journey-banner h2 { font-size: 25px; }
+  #app .home-cta { min-height: 44px; }
+  #app .home-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #app .home-metrics article { padding: 14px 12px; gap: 9px; align-items: flex-start; }
+  #app .home-metrics .metric-icon { width: 30px; height: 30px; flex-shrink: 0; }
+  #app .home-metrics article > div { min-width: 0; }
+  #app .home-metrics article p { font-size: 11px; line-height: 1.7; }
+  #app .home-analytics-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #app .home-chart-stack { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #app .insight-toolbar { gap: 10px; }
+  #app .insight-toolbar > div { flex-wrap: wrap; gap: 8px; }
+  #app .insight-card > header { gap: 8px; flex-wrap: wrap; }
+  #app .public-expenses { flex-wrap: wrap; justify-content: center; gap: 18px; }
+  #app .public-expense-legend { flex: 1; min-width: 120px; }
+  #app .home-data-footer { flex-wrap: wrap; gap: 8px; line-height: 1.7; }
+  #app .destination-heading { gap: 12px; padding-bottom: 12px; }
+  #app .destination-heading h1, #app .community-page h1, #app .favorites-heading h1 { font-size: 24px; margin: 4px 0 10px; }
+  #app .catalog-controls { gap: 8px; }
+  #app .catalog-search { min-width: 0; flex: 1; padding: 10px; gap: 7px; }
+  #app .catalog-controls > button { min-height: 44px; padding-inline: 12px; flex-shrink: 0; }
+  #app .area-filters { flex-wrap: nowrap; overflow-x: auto; padding: 2px 0 6px; margin-block: 14px; overscroll-behavior-x: contain; }
+  #app .area-filters button { flex-shrink: 0; min-height: 40px; }
+  #app .destination-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #app .destination-body { padding: 13px 12px; }
+  #app .destination-body > p { min-height: 0; margin-bottom: 10px; }
+  #app .destination-body > p:empty { display: none; }
+  #app .destination-body footer { flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  #app .destination-body footer a { min-height: 36px; display: inline-flex; align-items: center; }
+  #app .favorite-city { width: 38px; height: 38px; right: 9px; top: 9px; }
+  #app .attraction-list article { flex-wrap: wrap; }
+  #app .attraction-list article > div { min-width: 0; flex: 1 1 160px; }
+  #app .attraction-list article .catalog-soft { min-height: 40px; }
+  #app .catalog-section-heading { gap: 12px; }
+
+  /* Reading and editing use a single content column with comfortable actions. */
+  #app .community-page-heading { gap: 12px; margin-bottom: 14px; align-items: center; }
+  #app .mine-create-actions { gap: 8px; flex-wrap: wrap; }
+  #app .mine-create-actions > a { min-height: 42px; padding: 9px 12px; }
+  #app .guide-filterbar { margin: 14px 0; gap: 10px; }
+  #app .guide-filterbar > label { min-width: 0; min-height: 44px; flex-basis: 100%; max-width: none; }
+  #app .guide-filterbar select { min-height: 44px; max-width: 100%; }
+  #app .guide-grid { grid-template-columns: minmax(0,1fr); }
+  #app .public-guide-layout { display: flex; flex-direction: column; }
+  #app .my-guide-list > article { padding: 14px; gap: 12px; }
+  #app .my-guide-info h2 { font-size: 18px; line-height: 1.5; }
+  #app .my-guide-info footer { flex-wrap: wrap; gap: 8px; line-height: 1.7; }
+  #app .my-guide-actions { flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+  #app .my-guide-actions > :is(button,a), #app .my-guide-actions .delete-action { min-height: 42px; }
+  #app .guide-detail-heading > p { gap: 6px; }
+  #app .guide-article, #app .guide-daily > article { padding: 16px 14px; }
+  #app .public-stop { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+  #app .public-stop > time { min-width: 0; }
+  #app .public-stop > .guide-photo { width: 100%; max-width: none; }
+  #app .guide-side { width: 100%; }
+  #app .comment-list header { flex-wrap: wrap; gap: 7px; }
+  #app .favorites-toolbar { gap: 12px; padding-block: 12px; margin-block: 10px 16px; }
+  #app .favorites-tabs { gap: 4px; }
+  #app .favorites-tabs > button { min-height: 44px; padding: 9px 12px; }
+  #app .favorites-grid { gap: 12px; }
+  #app .favorite-details > p { min-height: 0; }
+  #app .favorite-details footer { flex-wrap: wrap; gap: 8px; }
+  #app .favorite-details footer button { min-height: 40px; }
+  #app .community-form { padding: 16px; }
+  #app .community-form-footer { gap: 10px; }
+  #app .community-form-footer > :is(button,a) { min-height: 44px; }
+
+  /* Profile and sign-in: the screen, rather than a fixed desktop panel, scrolls. */
+  #app .profile-heading { flex-wrap: wrap; gap: 8px; }
+  #app .profile-heading h1 { font-size: 23px; }
+  #app .profile-welcome { min-height: 88px; }
+  #app .profile-layout { grid-template-columns: minmax(0,1fr); }
+  #app .profile-sidebar .identity-card, #app .profile-sidebar .sidebar-note { display: none; }
+  #app .welcome-copy { padding: 18px; }
+  #app .welcome-copy h2 { font-size: 19px; line-height: 1.5; }
+  #app .profile-menu { display: flex; overflow-x: auto; gap: 4px; padding: 6px; }
+  #app .profile-menu .menu-caption, #app .profile-menu .menu-arrow { display: none; }
+  #app .profile-menu button { flex: 1 0 auto; width: auto; min-height: 44px; padding: 10px; font-size: 13px; }
+  #app .settings-heading, #app .settings-form { padding-inline: 16px; }
+  #app .settings-footer { margin-inline: -16px; padding-inline: 16px; gap: 10px; }
+  #app .settings-footer > div { flex-wrap: wrap; }
+  #app .settings-fields .account-grid { grid-template-columns: minmax(0,1fr); }
+  #app .settings-fields .account-avatar { flex-wrap: wrap; }
+  #app .interest-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #app .interest-options label { min-height: 46px; }
+  #app .access-login { display: block; min-height: 100dvh; }
+  #app .access-login > aside > div, #app .access-login > aside > small { display: none; }
+  #app .access-login > aside { padding: max(20px,env(safe-area-inset-top)) 20px 20px; }
+  #app .access-login > main { padding: 20px 20px max(24px,env(safe-area-inset-bottom)); }
+  #app .access-login form { margin: 26px 0; width: 100%; max-width: 420px; }
+  #app .access-login form input { min-height: 46px; }
+  #app .access-login form > .admin-primary { min-height: 46px; }
+  #app .demo-access > div { flex-wrap: wrap; gap: 7px; }
+  #app .demo-access button { min-height: 40px; flex-basis: 90px; }
+
+  /* Planner panes replace the long desktop stack only on phones. */
+  #app .planner-workspace, #app .planner-workspace.without-itinerary { display: flex; flex-direction: column; height: auto; max-height: none; min-height: calc(100dvh - 100px); padding: 10px; gap: 10px; }
+  #app .planner-rail { flex-direction: row; flex-shrink: 0; padding: 0; gap: 8px; }
+  #app .planner-rail > div { flex-direction: row; }
+  #app .planner-rail > div:first-child { gap: 3px; }
+  #app .planner-rail > div:last-of-type { display: none; }
+  #app .planner-rail button, #app .planner-rail a { width: 42px; height: 40px; }
+  #app .mobile-planner-tabs { display: flex; gap: 5px; padding: 4px; border: 1px solid #e1e9e1; border-radius: 10px; background: #fff; flex: 1; min-width: 0; }
+  #app .mobile-planner-tabs button { display: inline-flex; justify-content: center; align-items: center; flex: 1; gap: 7px; min-height: 40px; border-radius: 7px; background: transparent; color: #809185; font-size: 14px; }
+  #app .mobile-planner-tabs button.active { background: #eaf3ec; color: #2e745d; }
+  #app .planner-workspace:not(.mobile-map-view) > .map-column { display: none; }
+  #app .planner-workspace.mobile-map-view > :is(.requirements-panel,.planner-chat-panel,.itinerary-panel) { display: none !important; }
+  #app .planner-workspace.mobile-map-view > .map-column { display: block; }
+  #app .planner-workspace > .map-column { height: calc(100dvh - 176px); min-height: 360px; flex-shrink: 0; margin: 0; border-radius: 12px; }
+  #app .map-column .planner-map { min-height: 0; border-radius: 12px; }
+  #app .requirements-panel { min-height: 0; margin: 0; }
+  #app .requirements-panel .planner-panel-header { padding: 18px 16px 12px; }
+  #app .requirements-panel .requirements-scroll { padding: 14px 16px; overflow: visible; }
+  #app .requirements-panel .requirements-form input, #app .requirements-panel .requirements-form select { min-height: 46px; height: 46px; }
+  #app .requirements-panel .destination-input > input { padding-left: 36px; padding-right: 32px; }
+  #app .requirements-panel .travel-stepper { min-height: 46px; height: 46px; padding: 0 3px; }
+  #app .requirements-panel .travel-stepper button { width: 36px; height: 42px; }
+  #app .requirements-panel .travel-stepper > div { min-width: 0; }
+  #app .requirements-panel .travel-stepper input { width: 36px; min-height: 40px; height: 40px; padding: 0; }
+  #app .requirements-panel .budget-input input { padding-left: 32px; }
+  #app .requirements-bottom { padding: 12px 16px max(14px,env(safe-area-inset-bottom)); }
+  #app .generate-plan { min-height: 46px; }
+  #app .planner-chat-panel, #app .itinerary-panel { height: calc(100dvh - 176px); min-height: 420px; margin: 0; flex-shrink: 0; }
+  #app .planner-chat-panel .chat-scroll, #app .itinerary-panel .results-scroll { min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain; padding: 14px; }
+  #app .chat-header { flex-wrap: wrap; gap: 6px; }
+  #app .preview-actions { gap: 12px; }
+  #app .preview-actions > button:first-child { display: none; }
+  #app .preview-actions button { min-height: 36px; }
+  #app .itinerary-panel .compact-result-heading { padding: 12px; flex-wrap: wrap; }
+  #app .compact-result-heading .plan-actions { flex-wrap: wrap; gap: 6px; }
+  #app .compact-result-heading .plan-actions button { min-height: 38px; padding-inline: 10px; }
+  #app .itinerary-panel .result-tabs { flex-shrink: 0; }
+  #app .itinerary-panel .result-tabs button { min-height: 42px; font-size: 13px; }
+  #app .day-pills { flex-wrap: nowrap; overflow-x: auto; }
+  #app .day-pills button { flex-shrink: 0; min-height: 40px; }
+  #app .day-date { flex-wrap: wrap; gap: 7px; }
+  #app .activity-main { width: 100%; text-align: left; }
+  #app .activity-main > span { min-width: 0; }
+  #app .day-card-footer { gap: 6px; flex-wrap: wrap; }
+  #app .day-card-footer button { min-height: 40px; }
+  #app .itinerary-conversation { padding: 10px 12px max(10px,env(safe-area-inset-bottom)); }
+  #app .itinerary-conversation form > div { align-items: flex-end; }
+  #app .itinerary-conversation textarea { min-height: 40px; height: 40px; }
+  #app .itinerary-conversation form button { width: 40px; height: 40px; }
+  #app .conversation-footer { gap: 8px; flex-wrap: wrap; }
+  #app .generation-history { position: fixed; left: 10px; right: 10px; top: 108px; bottom: max(10px,env(safe-area-inset-bottom)); width: auto; max-width: 350px; z-index: 52; }
+  #app .history-backdrop { position: fixed; z-index: 51; }
+  #app .history-delete { opacity: 1; min-width: 40px; height: 42px; }
+  #app .map-topline { top: 12px; left: 12px; right: 12px; }
+  #app .map-topline > span { font-size: 12px; padding: 8px; }
+  #app .route-view-switch { top: 55px; right: 12px; }
+  #app .route-view-switch button { min-height: 36px; }
+  #app .map-footer { left: 10px; right: 10px; bottom: max(12px,env(safe-area-inset-bottom)); }
+  #app .map-footer button { width: 38px; height: 38px; }
+  #app .map-day, #app .map-zoom { height: 42px; }
+  #app .map-day i { display: none; }
+  #app .map-place { bottom: 68px; padding: 12px; }
+  #app .map-place p, #app .map-legend { flex-wrap: wrap; }
+  #app .guide-route-canvas { height: 360px; }
+  #app .guide-route-map header { padding: 13px; }
+  #app .guide-route-map nav { margin-left: 0; width: 100%; }
+  #app .guide-route-map nav button { min-height: 38px; }
+
+  /* Admin navigation becomes one swipeable row; tables scroll in their panel. */
+  #app .admin-shell { display: block; }
+  #app .admin-sidebar { position: relative; inset: auto; width: 100%; padding-bottom: 4px; }
+  #app .admin-workspace { margin-left: 0; width: 100%; }
+  #app .admin-sidebar :is(.nav-caption,.sidebar-bottom) { display: none; }
+  #app .admin-brand { height: 52px; }
+  #app .admin-sidebar nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding-block: 5px; overscroll-behavior-x: contain; }
+  #app .admin-sidebar nav a { flex-shrink: 0; min-height: 42px; padding: 0 12px; }
+  #app .admin-sidebar nav:empty { display: none; }
+  #app .admin-topbar { height: auto; min-height: 60px; padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+  #app .global-search { flex: 1; min-width: 0; }
+  #app .admin-topbar > div { gap: 10px; flex-shrink: 0; }
+  #app .admin-help { min-height: 40px; }
+  #app .admin-content { padding: 16px 12px 0; }
+  #app .admin-title-row { flex-wrap: wrap; gap: 10px; }
+  #app .admin-title-row h1 { flex-wrap: wrap; gap: 6px; font-size: 23px; }
+  #app .admin-title-row h1 span { font-size: 12px; }
+  #app .classification-controls { min-width: 0; }
+  #app .classification-controls > label { min-width: 0; max-width: 100%; }
+  #app .activity-toolbar { height: auto; min-height: 58px; padding: 12px; flex-wrap: wrap; }
+  #app .activity-toolbar > div { min-width: 0; flex-wrap: wrap; }
+  #app .activity-toolbar h2 > span { font-size: 10px; }
+  #app .admin-table-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  #app .admin-table { min-width: 560px; }
+  #app .attraction-table { min-width: 920px; }
+  #app .admin-table td { height: auto; min-height: 58px; }
+  #app .admin-table .table-action { display: inline-flex; align-items: center; min-height: 40px; }
+  #app .attraction-filters .attraction-search { min-width: 0; }
+  #app .attraction-toolbar { gap: 10px; flex-wrap: wrap; }
+  #app .attraction-pagination { flex-wrap: wrap; }
+  #app .attraction-pagination > div { flex-wrap: wrap; }
+  #app .admin-footer { gap: 8px; flex-wrap: wrap; line-height: 1.7; padding-bottom: 80px; }
+  #app .admin-assistant-launcher { right: 14px; bottom: max(14px,env(safe-area-inset-bottom)); min-height: 44px; padding: 10px 15px; }
+  #app .heat-status, #app .heat-panel > header { flex-wrap: wrap; }
+  #app .heat-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #app .heat-center { min-height: 0; }
+  #app .heat-map-area { min-height: 350px; }
+  #app .heat-stats { gap: 10px; }
+  #app .heat-stat { padding: 14px 12px; }
+
+  /* Teleported dialogs need body selectors rather than relying on #app. */
+  body :is(.admin-modal,.regional-dialog,.account-dialog,.attraction-dialog,.travel-item-dialog,.contribution-dialog,.guide-editor,.edit-dialog,.saved-dialog,.evidence-dialog,.history-delete-dialog) { max-width: calc(100vw - 20px); max-height: calc(100dvh - 24px); margin: auto; border-radius: 12px; }
+  body :is(.admin-modal-backdrop,.regional-dialog-backdrop,.account-backdrop) { padding: 10px; }
+  body :is(.admin-modal,.attraction-dialog,.account-dialog,.travel-item-dialog,.contribution-dialog) { padding: 18px 16px; }
+  body .regional-editor { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+  body .regional-editor .resource-heading { flex-shrink: 0; }
+  body .regional-editor .resource-form { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+  body .regional-editor .resource-form > * { flex-shrink: 0; }
+  body .regional-editor .resource-footer { position: sticky; bottom: -18px; z-index: 1; background: #fff; padding-bottom: max(12px,env(safe-area-inset-bottom)); margin-bottom: -18px; }
+  body .admin-modal-heading { gap: 10px; }
+  body :is(.admin-form-grid,.attraction-form-grid,.account-grid,.contribution-fields,.editor-fields,.edit-grid) { grid-template-columns: minmax(0,1fr); }
+  body :is(.modal-footer,.resource-footer,.contribution-dialog footer,.attraction-dialog footer,.settings-footer) { flex-wrap: wrap; gap: 8px; }
+  body :is(.modal-footer,.resource-footer,.contribution-dialog footer,.attraction-dialog footer) > button { min-height: 44px; }
+  body :is(.resource-heading,.dialog-heading,.guide-editor > header) button[aria-label] { min-width: 40px; min-height: 40px; }
+  body .guide-editor-scroll { padding: 14px; overscroll-behavior: contain; }
+  body .guide-editor > form { max-height: calc(100dvh - 100px); }
+  body .guide-editor > form > footer { padding-bottom: max(12px,env(safe-area-inset-bottom)); }
+  body .editor-order button { min-height: 38px; }
+  body .photo-actions button, body .photo-gallery footer button { min-height: 40px; }
+  body .photo-gallery footer { flex-wrap: wrap; gap: 8px; }
+  body .editor-cover { height: 130px; }
+  body .travel-item-dialog h2 { font-size: 23px; }
+  body .travel-item-dialog .item-facts { grid-template-columns: 72px minmax(0,1fr); }
+  body .admin-assistant-dialog { width: 100%; height: 100dvh; max-height: 100dvh; padding: 18px 16px max(14px,env(safe-area-inset-bottom)); }
+  body .admin-assistant-dialog h2 { font-size: 21px; }
+  body .admin-assistant-dialog textarea { font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+  #app .site-navigation__brand { font-size: 18px; gap: 5px; }
+  #app .site-navigation__account { gap: 3px; }
+  #app .site-navigation__action { max-width: 58px; }
+  #app .site-navigation__account > a.site-navigation__action[href^='/admin'] { display: none; }
+  #app .site-navigation__link { padding-inline: 10px; }
+  #app .welcome-row { flex-wrap: wrap; }
+  #app .welcome-row .home-outline { margin-left: auto; }
+  #app .home-metrics article { padding: 12px 9px; gap: 7px; }
+  #app .home-metrics .metric-icon { display: none; }
+  #app .destination-grid, #app .favorites-grid { grid-template-columns: minmax(0,1fr); }
+  #app .requirements-panel .departure-fields { grid-template-columns: minmax(0,1fr); }
+  #app .requirements-panel .requirements-scroll { padding-inline: 12px; }
+  #app .requirements-panel .travel-stepper button { width: 30px; }
+  #app .mine-create-actions { width: 100%; }
+  #app .community-page-heading > div:first-child { width: 100%; }
+  #app .community-page-heading > a:first-of-type { margin-left: 0; }
+  #app .public-agent-stats { flex-wrap: wrap; }
+}

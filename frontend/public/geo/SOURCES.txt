@@ -1,0 +1,11 @@
+Local geographic data sources
+
+china.json and cities.json: DataV administrative boundaries
+https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json
+https://geo.datav.aliyun.com/areas_v3/bound/{provinceAdcode}_full.json
+City boundary source coverage and checksums: cities.manifest.json.
+
+world.json and /images/planner/world-map.svg: Natural Earth 1:110m admin-0
+boundaries (public domain).
+https://www.naturalearthdata.com/about/terms-of-use/
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson

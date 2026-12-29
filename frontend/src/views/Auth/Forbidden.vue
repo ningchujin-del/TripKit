@@ -1,0 +1,2 @@
+<template><div class="access-denied"><span>403</span><h1>当前账号没有访问权限</h1><p>请联系系统管理员分配角色或资源范围。</p><router-link to="/">返回公开首页 →</router-link><router-link to="/login">切换登录账号</router-link></div></template>
+<style scoped>.access-denied{min-height:70vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px}.access-denied>span{font-size:93px;color:#7164f1;font-weight:800}.access-denied a{padding:12px 24px;background:white;border-radius:9px}</style>

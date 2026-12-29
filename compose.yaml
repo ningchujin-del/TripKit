@@ -1,0 +1,96 @@
+name: tripkit
+
+services:
+  db:
+    image: docker.m.daocloud.io/pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-tripkit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks: [app]
+
+  redis:
+    image: docker.m.daocloud.io/library/redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command: ["sh", "-c", "redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [app]
+
+  backend:
+    build: ./backend
+    image: tripkit-backend:local-sync
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${APP_DB_USER}:${APP_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      SECURITY_ALLOWED_HOSTS: ${PUBLIC_HOSTS}
+      APP_HOST: 0.0.0.0
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks: [app]
+
+  web:
+    build: ./frontend
+    image: tripkit-web:local-sync
+    restart: unless-stopped
+    ports:
+      - "${HTTP_BIND_IP:-127.0.0.1}:${HTTP_PORT:-5173}:8080"
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [app]
+
+  caddy:
+    image: tripkit-tls:release
+    restart: unless-stopped
+    environment:
+      TLS_DOMAIN: ${TLS_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_config:/config
+      - caddy_data:/data
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on: [web]
+    networks: [app]
+
+volumes:
+  postgres_data:
+    name: tripkit_postgres_data
+  redis_data:
+    name: tripkit_redis_data
+  caddy_config:
+    name: tripkit_caddy_config
+  caddy_data:
+    name: tripkit_caddy_data
+
+networks:
+  app:
+    external: true
+    name: tripkit_app

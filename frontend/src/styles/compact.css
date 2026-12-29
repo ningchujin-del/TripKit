@@ -1,0 +1,191 @@
+/* Shared spacing: retain typography, chart geometry and usable control sizes. */
+/* Reserve the same gutter even when only one page needs vertical scrolling. */
+html:has(#app > .app-shell) { scrollbar-gutter: stable; }
+body:has(#app > .app-shell):not(:has(.travel-screen)) { padding: 8px 10px; background: #e1e3e4; }
+#app .app-shell { width: 100%; border-width: 1px; min-height: 0; }
+#app .app-shell > .page { min-height: 0; padding: 8px; }
+#app .planner-shell > .page { padding: 0; }
+
+/* Administration: shorter headers, filters, tables and forms. */
+#app .admin-content { max-width: 1680px; padding: 18px 22px 0; }
+#app .admin-topbar { height: 60px; padding-inline: 22px; }
+#app .admin-brand { height: 60px; }
+#app .admin-breadcrumb { margin-bottom: 14px; }
+#app .admin-title-row { margin-bottom: 18px; gap: 14px; }
+#app .admin-title-row p { margin-top: 4px; }
+#app .admin-section-tabs { margin-bottom: 14px; padding-bottom: 0; }
+#app .admin-section-tabs a { padding: 10px 16px; }
+#app .classification-bar { padding: 12px 16px; margin-bottom: 14px; }
+#app .classification-title { margin-bottom: 10px; gap: 8px; }
+#app .classification-controls { gap: 12px; }
+#app .classification-controls > label { gap: 6px; }
+#app .classification-controls select { padding: 8px 10px; }
+#app .city-classification { display: flex; align-items: flex-end; gap: 16px; }
+#app .city-classification .classification-title { margin: 0 0 9px; flex-shrink: 0; }
+#app .city-classification .classification-title > span { display: none; }
+#app .city-classification .classification-title button { margin-left: 8px; }
+#app .city-classification .classification-controls { flex: 1; min-width: 0; }
+#app .city-classification .province-city-select { min-width: 0; }
+#app .province-city-select { gap: 12px; }
+#app .province-city-select label { gap: 6px; }
+#app .province-city-select select { padding: 9px 10px; }
+#app .activity-toolbar { height: 52px; padding-inline: 16px; }
+#app .admin-table th { height: 36px; padding: 8px 14px; }
+#app .admin-table td { height: 58px; padding: 10px 14px; }
+#app .table-footer { padding: 12px 16px; }
+#app .admin-footer { padding: 18px 0; }
+#app .admin-summary-row { gap: 18px; margin-bottom: 18px; }
+#app .admin-stat-grid { gap: 20px; padding-top: 16px; }
+#app .admin-stat { padding: 14px 6px; }
+#app .admin-quick { padding: 12px; }
+#app .panel-heading { padding: 16px 18px; gap: 10px; }
+#app .rbac-note { margin-top: 16px; padding: 12px 14px; }
+#app .admin-notice, #app .access-error { margin-bottom: 14px; padding: 10px 14px; }
+#app .regional-summary { padding: 16px 18px; gap: 12px; }
+#app .regional-summary p { margin-top: 5px; }
+#app .regional-footer { padding: 12px 18px; }
+#app .admin-modal, #app .account-dialog, #app .regional-dialog { padding: 20px; }
+#app .admin-modal-heading { margin-bottom: 18px; padding-bottom: 14px; }
+#app .admin-modal form > label, #app .admin-modal fieldset > label { margin-bottom: 14px; }
+#app .admin-form-grid { gap: 12px; margin-bottom: 14px; }
+#app .admin-modal input:not([type=checkbox]), #app .admin-modal select, #app .admin-modal textarea { padding: 9px 10px; }
+#app .modal-hint { padding: 10px 12px; margin: 12px 0; }
+#app .city-management > .modal-hint { padding: 9px 16px; margin: 0; }
+#app .modal-footer { padding-top: 14px; margin-top: 16px; gap: 8px; }
+#app .role-options { gap: 8px; margin: 12px 0 16px; }
+#app .role-options label { padding: 10px; }
+#app .permission-group { gap: 10px; padding: 12px; margin-bottom: 10px; }
+#app .account-city-select { margin: 14px 0; }
+#app .account-city-select select { padding: 9px 10px; }
+#app .city-metadata { margin-top: 8px; padding: 10px 12px; }
+
+/* Public pages: use more of the viewport and reduce repeated card gaps. */
+#app .home-insights, #app .destination-page, #app .community-page { padding: 20px; }
+#app .community-page { min-height: 0; }
+#app .welcome-row, #app .community-page-heading { margin-bottom: 16px; gap: 16px; }
+#app .welcome-row h1 { margin: 8px 0 6px; }
+#app .journey-banner { padding: 22px 28px; min-height: 210px; }
+#app .journey-banner h2 { margin: 12px 0 8px; }
+#app .home-cta { margin-top: 14px; padding: 10px 14px; }
+#app .insight-toolbar { margin: 20px 0 12px; }
+#app .home-metrics { gap: 12px; margin-bottom: 14px; }
+#app .home-metrics article { padding: 16px 14px; gap: 12px; }
+#app .home-metrics strong { margin: 8px 0 5px; }
+#app .home-analytics-grid, #app .home-chart-stack { gap: 12px; }
+#app .insight-card { padding: 16px; }
+#app .insight-card header { margin-bottom: 12px; }
+#app .public-agent-stats { padding: 14px 0 16px; }
+#app .public-task-status { padding: 12px 0; }
+#app .home-data-footer { padding-top: 16px; }
+#app .destination-heading { padding-bottom: 18px; gap: 18px; }
+#app .destination-heading h1, #app .community-page h1 { margin: 8px 0 10px; }
+#app .area-filters { gap: 7px; margin: 14px 0; }
+#app .area-filters button { padding: 8px 12px; }
+#app .destination-grid { gap: 14px; }
+#app .destination-body { padding: 13px; }
+#app .destination-body > p { margin: 8px 0 12px; }
+#app .catalog-search { padding: 10px 12px; }
+#app .guide-intro-strip { padding: 16px 18px; margin: 16px 0; }
+#app .guide-filterbar { margin: 18px 0 16px; gap: 10px; }
+#app .guide-filterbar label, #app .guide-filterbar select { padding: 10px 12px; }
+#app .guide-result-heading { margin: 18px 0 12px; }
+#app .guide-grid { gap: 16px; }
+#app .my-guide-list > article { padding: 18px; margin-bottom: 12px; gap: 14px; }
+#app .my-guide-info h2 { margin: 10px 0 6px; }
+#app .my-guide-info footer { padding-top: 12px; }
+#app .community-form label { margin-top: 14px; gap: 7px; }
+#app .community-form input, #app .community-form select, #app .community-form textarea { padding: 9px 12px; }
+#app .community-form-footer { margin-top: 18px; padding-top: 16px; }
+#app .community-empty, #app .catalog-empty { padding: 36px 16px; }
+
+/* Keep guide metadata and artwork compact so saved routes/content start higher. */
+#app .public-guide-page .community-back { margin-bottom: 10px; }
+#app .public-guide-page .guide-detail-heading h1 { margin: 6px 0; font-size: 25px; line-height: 1.4; }
+#app .public-guide-page .guide-detail-heading > p { margin-bottom: 10px; gap: 8px; }
+#app .public-guide-page .guide-detail-heading .author-disc { width: 26px; height: 26px; }
+#app .public-guide-page .guide-detail-heading .source-chip { padding: 3px 7px; }
+#app .public-guide-page .guide-detail-art { margin-bottom: 12px; }
+#app .public-guide-page .guide-interactions { margin: 10px 0; }
+#app .community-page-heading > a:first-of-type { margin-left: auto; }
+
+/* Profiles and shared account forms. */
+#app .personal-center { padding: 12px 22px 18px; max-width: 1440px; }
+#app .profile-breadcrumb { margin-bottom: 8px; }
+#app .profile-heading { margin-bottom: 10px; }
+#app .profile-welcome { min-height: 96px; margin-bottom: 14px; }
+#app .welcome-copy { padding: 12px 24px; }
+#app .welcome-copy p { margin-top: 6px; }
+#app .welcome-art { height: 92px; width: 260px; }
+#app .profile-layout { gap: 18px; }
+#app .profile-sidebar { gap: 12px; }
+#app .settings-heading { padding: 18px 20px; }
+#app .settings-form { padding: 18px 20px 0; }
+#app .settings-footer { margin: 18px -20px 0; padding: 14px 20px; }
+#app .profile-alert { margin: 12px 20px 0; }
+#app .security-note { padding: 14px; margin-bottom: 18px; }
+#app .preference-title { margin: 18px 0 12px; }
+#app .profile-bottom { padding-top: 18px; }
+#app .settings-fields { gap: 14px; }
+#app .settings-fields .account-grid { gap: 14px; }
+#app .settings-fields label { gap: 6px; }
+#app .settings-fields .account-avatar { padding-bottom: 14px; gap: 12px; }
+#app .settings-fields input:not([type=file]), #app .settings-fields textarea { padding: 9px 11px; }
+#app .account-dialog header { margin-bottom: 18px; }
+#app .account-dialog footer { margin-top: 18px; }
+#app .access-login > aside { padding: 32px 38px; }
+#app .access-login > main { padding: 32px 40px; }
+#app .access-login form { margin: 32px 0; }
+#app .access-login form > p { margin: 10px 0 20px; }
+#app .access-login form label { margin: 14px 0; gap: 7px; }
+
+/* Planning panels: tighten content spacing without changing map transforms. */
+#app .planner-panel-header { padding: 16px; }
+#app .planner-view-tabs { margin-inline: 16px; }
+#app .requirements-scroll { padding: 16px; }
+#app .field-grid, #app .city-fields { gap: 10px; margin-bottom: 12px; }
+#app .form-section-title { margin-bottom: 10px; }
+#app .requirements-bottom { padding: 12px 16px; }
+#app .itinerary-intro { padding: 16px; }
+#app .results-scroll { padding: 12px; }
+#app .budget-summary { padding: 16px; }
+#app .budget-row { padding: 12px 3px; }
+
+/* Monitoring keeps chart and map areas intact. */
+#app .travel-screen { padding-inline: 20px; }
+#app .screen-header { min-height: 92px; }
+#app .screen-control-row { min-height: 50px; }
+#app .screen-kpis { gap: 12px; margin-bottom: 12px; }
+#app .screen-kpi { padding: 14px 16px; }
+#app .screen-grid, #app .screen-left-stack { gap: 12px; }
+#app .screen-panel { padding: 15px; }
+#app .screen-panel-heading { margin-bottom: 14px; }
+#app .screen-footer { padding: 16px 0; }
+
+@media (max-width: 700px) {
+  body:has(#app > .app-shell):not(:has(.travel-screen)) { padding: 8px; }
+  #app .app-shell { border-width: 1px; }
+  #app .home-insights, #app .destination-page, #app .community-page, #app .personal-center { padding: 14px; }
+  #app .public-guide-page .guide-detail-heading h1 { font-size: 23px; }
+  #app .admin-content { padding: 14px 12px 0; }
+  #app .admin-topbar { padding-inline: 12px; }
+  #app .admin-title-row { gap: 10px; }
+  #app .classification-bar { padding: 12px; }
+  #app .classification-controls { gap: 10px; }
+  #app .city-classification { display: block; }
+  #app .city-classification .classification-title { margin-bottom: 10px; }
+  #app .journey-banner { padding: 20px; }
+  #app .home-metrics article { padding: 14px 10px; gap: 8px; }
+  #app .insight-card { padding: 14px; }
+  #app .insight-toolbar { flex-wrap: wrap; gap: 10px; }
+  #app .insight-toolbar h2 { white-space: nowrap; }
+  #app .access-login > main { padding: 24px 20px; }
+  #app .admin-modal, #app .account-dialog, #app .regional-dialog { padding: 16px; }
+  #app .settings-fields .account-grid { gap: 12px; }
+  #app .travel-screen { padding-inline: 12px; }
+  #app .screen-header { min-height: 0; padding-block: 16px; gap: 16px; }
+}
+
+/* Shared header height keeps the planner preview within the same page frame. */
+@media (min-width: 701px) {
+  #app .planner-shell .planner-workspace { height: calc(100dvh - var(--app-header-height) - 18px); min-height: 0; max-height: none; }
+}
